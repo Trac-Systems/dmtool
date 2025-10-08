@@ -215,7 +215,7 @@ blkEl.addEventListener('input', render);
 // otherwise show the blk input for preview mode.
 (function(){
   const previewEl = document.getElementById('preview');
-  const mintId = previewEl && previewEl.getAttribute('mint');
+  const mintId = (previewEl && previewEl.getAttribute('mint')) || '';
   if (mintId && !mintId.includes('MINT_INSCRIPTION_ID')) {
     try {
       const r = new XMLHttpRequest();
@@ -225,7 +225,7 @@ blkEl.addEventListener('input', render);
         let blk = '0';
         try {
           const data = JSON.parse(r.response || '{}');
-          blk = String(data.blk ?? data.dmtblck ?? data.blck ?? '0');
+          blk = String(data.blk ?? '0');
         } catch(e){ blk = '0'; }
         blkEl.value = blk;
         blkEl.style.display = 'none';

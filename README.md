@@ -263,6 +263,7 @@ dmtool can write JSON templates for deploy and mint. These are scaffolds — you
   - Command example:
     - `dmtool dmt:mint-template --dep <DEPLOY_INSCRIPTION_ID> --tick gibnat --blk <BLOCK_HEIGHT>`
     - Replace the `<...>` placeholders with real values before inscribing.
+  - Loader behavior (Natcats-style): the renderer reads the mint id from `<script id="preview" mint="<INSCRIPTION_ID>"></script>`. If the attribute contains the placeholder, it shows the blk input (preview mode). Otherwise it fetches `/content/<INSCRIPTION_ID>`, parses the JSON, and renders using the `blk` field.
 
 Notes
 - Placeholders are intentionally rendered as strings in angle brackets (`"<...>"`) to make the fields you must update obvious.
