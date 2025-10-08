@@ -1,0 +1,22 @@
+{
+  "name": "dmtool",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DMT on-chain art tool: build inline renderers from local layers with Natcats-style block gating; simulate and analyze rarity distributions.",
+  "bin": {
+    "dmtool": "./bin/dmtool.js"
+  },
+  "scripts": {
+    "help": "node bin/dmtool.js --help",
+    "build": "node bin/dmtool.js build --config dmtool.config.json",
+    "build:compress": "node bin/dmtool.js build --config dmtool.config.json --compress",
+    "build:nocompress": "node bin/dmtool.js build --config dmtool.config.json --no-compress",
+    "simulate": "node bin/dmtool.js simulate --config dmtool.config.json --sample 20000",
+    "analyze": "node bin/dmtool.js analyze --config dmtool.config.json --ticker dmt-natcats",
+    "weights:validate": "node bin/dmtool.js weights:validate --config dmtool.config.json",
+    "init": "node bin/dmtool.js init"
+  },
+  "dependencies": {
+    "sharp": "^0.32.6"
+  }
+}
