@@ -181,7 +181,6 @@ function template(PACK){
 </head><body>
 <div id="wrap"><canvas id="cv"></canvas></div>
 <div style="position:fixed;left:8px;top:8px"><input id="blk" type="number" placeholder="blk"/></div>
-<div id="status" style="position:fixed;left:8px;bottom:8px;color:#aaa;font-size:12px"></div>
 <!-- Natcats UNAT pattern: set 'mint' to the mint inscription id when deployed; keep default for preview mode -->
 <script id="preview" mint="MINT_INSCRIPTION_ID"></script>
 <script>
@@ -199,7 +198,7 @@ const B91_TABLE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz012345678
 const B91_DEC = (()=>{ const d=new Int16Array(256); d.fill(-1); for(let i=0;i<B91_TABLE.length;i++) d[B91_TABLE.charCodeAt(i)]=i; return d; })();
 function b91decode(str){ let v=-1,b=0,n=0; const out=[]; for(let i=0;i<str.length;i++){ const c=B91_DEC[str.charCodeAt(i)&255]; if(c===-1) continue; if(v<0) v=c; else { v+=c*91; b|=v<<n; n+=((v&8191)>88)?13:14; do{ out.push(b&255); b>>=8; n-=8; }while(n>7); v=-1; } } if(v+1) out.push((b|v<<n)&255); return new Uint8Array(out); }
 const atlases = {}; function loadAtlas(key){ if(atlases[key]) return atlases[key]; const a=PACK.atlases[key]; if(!a) return null; const p=new Promise((res,rej)=>{ let bytes; if(a.enc==='b91') bytes=b91decode(a.data); else bytes=Uint8Array.from(atob(a.data), c=>c.charCodeAt(0)); const blob=new Blob([bytes], { type:a.mime }); const url=URL.createObjectURL(blob); const img=new Image(); img.onload=()=>res(img); img.onerror=rej; img.src=url; }); atlases[key]=p; return p; }
-const cv=document.getElementById('cv'); const ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=false; const blkEl=document.getElementById('blk'); const status=document.getElementById('status');
+const cv=document.getElementById('cv'); const ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=false; const blkEl=document.getElementById('blk');
 async function render(){ const blk=Number(blkEl.value||0); const W=PACK.render.width||400; const keys=PACK.folders; // in z-order
   // compute canvas height
   async function getRectH(key,salt){ const i=pickWeighted(PACK.meta[key]||[], allowedGroupsFor(key, blk), blk, salt); const rect=(PACK.atlases[key]||{}).rects?.[i]; return rect?rect.h:W; }
@@ -208,7 +207,6 @@ async function render(){ const blk=Number(blkEl.value||0); const W=PACK.render.w
   for(let idx=0; idx<keys.length; idx++){ const key=keys[idx]; const img=await loadAtlas(key); if(!img) continue; const meta=PACK.meta[key]||[]; const allowed=allowedGroupsFor(key, blk); const sel=pickWeighted(meta, allowed, blk, 200+idx); const rect=(PACK.atlases[key]||{}).rects?.[sel]; if(!rect) continue; ctx.drawImage(img, rect.x, rect.y, rect.w, rect.h, 0, 0, rect.w, rect.h); }
   // brand
   if(PACK.render.brand && PACK.render.brand.data){ const b=PACK.render.brand; let bytes; if(b.enc==='b91') bytes=b91decode(b.data); else bytes=Uint8Array.from(atob(b.data), c=>c.charCodeAt(0)); const blob=new Blob([bytes],{type:b.mime}); const url=URL.createObjectURL(blob); const img=new Image(); img.onload=()=>{ const bw=Math.min(Math.round(W*0.18), b.width||Math.round(W*0.18)); const bh=Math.round(img.height*(bw/img.width)); ctx.drawImage(img, W-bw-8, h-bh-8, bw, bh); }; img.src=url; }
-  status.textContent='blk='+blk+' width='+W+' height='+h;
 }
 blkEl.addEventListener('input', render);
 // Natcats UNAT behavior: if a real mint id is present, fetch its JSON and render that blk;
