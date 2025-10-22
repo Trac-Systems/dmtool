@@ -14,7 +14,7 @@ A small CLI toolkit to help artists and builders turn layered art into a single,
 
 References (ord‑tap optional)
 - Ord‑TAP (index + APIs): https://github.com/Trac-Systems/ord-tap — only needed for `analyze` or minted‑set `simulate`.
-- TAP protocol specs: https://github.com/Trac-Systems/tap
+- TAP protocol specs: https://github.com/Trac-Systems/tap-protocol-specs
 
 Strategy & element defaults
 - Default strategy is `natcats`: a block‑driven gating approach inspired by Natcats. It does NOT copy their exact rules or art — it mirrors the principle only.
